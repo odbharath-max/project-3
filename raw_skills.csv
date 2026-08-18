@@ -1,0 +1,8 @@
+job_role,skills
+DevOps Engineer,"Python, Cloud, Automation, Linux, Docker, Kubernetes, CI/CD"
+Cloud Engineer,"Python, Cloud, AWS, Azure, Networking, Linux, Docker"
+System Administrator,"Linux, Networking, Windows, Cloud, Security, Automation"
+Backend Developer,"Python, Java, APIs, SQL, Databases, Git, Docker"
+Data Scientist,"Python, Machine Learning, Statistics, SQL, Pandas, Data Analysis"
+Cybersecurity Analyst,"Python, Security, Linux, Networking, SIEM, Threat Detection"
+Frontend Developer,"JavaScript, HTML, CSS, React, Git, Web Development"

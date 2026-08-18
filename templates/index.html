@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Tech Stack Recommender</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef4ff,
+                    #f8fbff
+                );
+
+            color: #1f2937;
+
+            min-height: 100vh;
+        }
+
+
+        /* Header */
+
+        .header {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #4f46e5
+                );
+
+            color: white;
+
+            text-align: center;
+
+            padding: 45px 20px;
+        }
+
+
+        .header h1 {
+
+            font-size: 38px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .header p {
+
+            font-size: 17px;
+
+            opacity: 0.9;
+        }
+
+
+        /* Main container */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 950px;
+
+            margin: 35px auto;
+        }
+
+
+        /* Cards */
+
+        .card {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 18px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(0, 0, 0, 0.08);
+        }
+
+
+        .card h2 {
+
+            margin-bottom: 20px;
+
+            color: #1e3a8a;
+        }
+
+
+        /* Input */
+
+        label {
+
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 10px;
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding: 15px;
+
+            border:
+                2px solid #dbe3f0;
+
+            border-radius: 10px;
+
+            font-size: 16px;
+
+            outline: none;
+        }
+
+
+        input:focus {
+
+            border-color: #2563eb;
+        }
+
+
+        .hint {
+
+            color: #6b7280;
+
+            font-size: 14px;
+
+            margin-top: 8px;
+        }
+
+
+        /* Button */
+
+        button {
+
+            width: 100%;
+
+            padding: 15px;
+
+            margin-top: 18px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        button:hover {
+
+            background: #1d4ed8;
+        }
+
+
+        /* Error */
+
+        .error {
+
+            background: #fee2e2;
+
+            color: #b91c1c;
+
+            padding: 14px;
+
+            border-radius: 10px;
+
+            margin-top: 15px;
+        }
+
+
+        /* Skills */
+
+        .skills {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+        }
+
+
+        .skill {
+
+            background: #dbeafe;
+
+            color: #1e40af;
+
+            padding: 8px 14px;
+
+            border-radius: 25px;
+
+            font-weight: bold;
+        }
+
+
+        /* Recommendation */
+
+        .recommendation {
+
+            border:
+                1px solid #e5e7eb;
+
+            border-left:
+                6px solid #2563eb;
+
+            border-radius: 12px;
+
+            padding: 20px;
+
+            margin-bottom: 15px;
+
+            background: #f8fafc;
+        }
+
+
+        .recommendation:last-child {
+
+            margin-bottom: 0;
+        }
+
+
+        .recommendation h3 {
+
+            font-size: 21px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .rank {
+
+            color: #2563eb;
+        }
+
+
+        /* Match score */
+
+        .score {
+
+            font-weight: bold;
+
+            color: #16a34a;
+
+            margin-bottom: 12px;
+        }
+
+
+        /* Score bar */
+
+        .score-bar {
+
+            height: 8px;
+
+            background: #e5e7eb;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+            margin-bottom: 15px;
+        }
+
+
+        .score-fill {
+
+            height: 100%;
+
+            background: #2563eb;
+
+            border-radius: 10px;
+        }
+
+
+        /* Job skills */
+
+        .job-skills {
+
+            color: #4b5563;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            margin-top: 5px;
+        }
+
+
+        /* Match level */
+
+        .match-level {
+
+            display: inline-block;
+
+            padding: 5px 10px;
+
+            margin-top: 8px;
+
+            background: #dcfce7;
+
+            color: #166534;
+
+            border-radius: 15px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+
+        /* Footer */
+
+        .footer {
+
+            text-align: center;
+
+            padding: 25px;
+
+            color: #6b7280;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+
+            .header h1 {
+
+                font-size: 28px;
+            }
+
+
+            .container {
+
+                width: 94%;
+            }
+
+
+            .card {
+
+                padding: 20px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <h1>
+            🎯 AI Tech Stack Recommender
+        </h1>
+
+        <p>
+            Discover career paths based on your technical skills
+        </p>
+
+    </div>
+
+
+    <div class="container">
+
+
+        <!-- Input Card -->
+
+        <div class="card">
+
+            <h2>
+                🔍 Find Your Career Match
+            </h2>
+
+
+            <form method="POST">
+
+
+                <label for="skills">
+
+                    Enter your technical skills
+
+                </label>
+
+
+                <input
+                    type="text"
+                    id="skills"
+                    name="skills"
+                    placeholder="Python, Cloud, Automation"
+                    required
+                >
+
+
+                <p class="hint">
+
+                    Enter at least 3 skills separated by commas.
+
+                </p>
+
+
+                <button type="submit">
+
+                    🚀 Get Recommendations
+
+                </button>
+
+
+            </form>
+
+
+            {% if error %}
+
+            <div class="error">
+
+                ⚠️ {{ error }}
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- User Skills -->
+
+        {% if user_skills %}
+
+        <div class="card">
+
+            <h2>
+                💡 Your Skills
+            </h2>
+
+
+            <div class="skills">
+
+                {% for skill in user_skills %}
+
+                <span class="skill">
+
+                    {{ skill }}
+
+                </span>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- Recommendations -->
+
+        {% if recommendations %}
+
+        <div class="card">
+
+            <h2>
+                🏆 Top 3 Career Recommendations
+            </h2>
+
+
+            {% for recommendation in recommendations %}
+
+            <div class="recommendation">
+
+
+                <h3>
+
+                    <span class="rank">
+
+                        #{{ loop.index }}
+
+                    </span>
+
+                    {{ recommendation.job }}
+
+                </h3>
+
+
+                <!-- Score -->
+
+                <p class="score">
+
+                    Match Score:
+                    {{ recommendation.score }}
+
+                    ({{ recommendation.percentage }}%)
+
+                    — {{ recommendation.match_level }} Match
+
+                </p>
+
+
+                <!-- Score Bar -->
+
+                <div class="score-bar">
+
+                    <div
+                        class="score-fill"
+                        style="width: {{ recommendation.percentage }}%;"
+                    ></div>
+
+                </div>
+
+
+                <!-- Required Skills -->
+
+                <p class="job-skills">
+
+                    <strong>
+                        Required Skills:
+                    </strong>
+
+                    {{ recommendation.skills }}
+
+                </p>
+
+
+                <!-- Matched Skills -->
+
+                {% if recommendation.matched_skills %}
+
+                <p class="job-skills">
+
+                    <strong>
+                        Matched Skills:
+                    </strong>
+
+                    {% for skill in recommendation.matched_skills %}
+
+                        {{ skill }}
+
+                        {% if not loop.last %}
+
+                            ,
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </p>
+
+
+                {% else %}
+
+                <p class="job-skills">
+
+                    <strong>
+                        Matched Skills:
+                    </strong>
+
+                    None
+
+                </p>
+
+                {% endif %}
+
+
+                <!-- Match Level -->
+
+                <span class="match-level">
+
+                    {{ recommendation.match_level }} Match
+
+                </span>
+
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+
+    <!-- Footer -->
+
+    <div class="footer">
+
+        <p>
+            DecodeLabs Artificial Intelligence — Project 3
+        </p>
+
+        <p>
+            AI Recommendation Logic •
+            TF-IDF •
+            Cosine Similarity
+        </p>
+
+    </div>
+
+
+</body>
+
+</html>
